@@ -1,0 +1,423 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 13px;
+  color: #1a1a2e;
+  background: #ffffff;
+  overflow-x: hidden;
+}
+
+/* ── Header ── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid #f0f0f0;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  font-size: 13px;
+  color: #1a1a2e;
+}
+
+.header-logo svg {
+  flex-shrink: 0;
+}
+
+.settings-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #888;
+  padding: 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.settings-btn:hover { background: #f5f5f5; color: #444; }
+
+/* ── States ── */
+.state {
+  display: none;
+  flex-direction: column;
+}
+.state.active { display: flex; }
+
+/* ── Loading ── */
+.loading-state {
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  gap: 10px;
+  color: #888;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #e0e0e0;
+  border-top-color: #4f46e5;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Profile card ── */
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.profile-photo {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #e8e8f0;
+  flex-shrink: 0;
+}
+
+.profile-photo-placeholder {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #e8e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #aaa;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.profile-info { min-width: 0; }
+.profile-name {
+  font-weight: 600;
+  font-size: 13.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.profile-meta {
+  color: #666;
+  font-size: 11.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+/* ── Status badge ── */
+.status-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.badge-dot.new { background: #6366f1; }
+.badge-dot.exists { background: #22c55e; }
+
+.crm-link {
+  margin-left: auto;
+  color: #4f46e5;
+  text-decoration: none;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.crm-link:hover { text-decoration: underline; }
+
+/* ── Section ── */
+.section {
+  padding: 10px 14px;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.section-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #999;
+  margin-bottom: 7px;
+}
+
+/* ── Stage pill ── */
+.stage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 500;
+  background: #ede9fe;
+  color: #4f46e5;
+}
+
+/* ── Tasks ── */
+.task-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 5px 0;
+  font-size: 12.5px;
+  color: #333;
+}
+
+.task-item + .task-item {
+  border-top: 1px solid #f5f5f5;
+}
+
+.task-check {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid #ccc;
+  border-radius: 3px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.task-due {
+  font-size: 11px;
+  color: #999;
+  margin-top: 2px;
+}
+
+.task-due.overdue { color: #ef4444; }
+
+/* ── Note ── */
+.note-text {
+  font-size: 12.5px;
+  color: #444;
+  line-height: 1.5;
+  background: #fafafa;
+  border-left: 3px solid #e0e0e0;
+  padding: 7px 10px;
+  border-radius: 0 4px 4px 0;
+}
+
+.note-meta {
+  font-size: 11px;
+  color: #aaa;
+  margin-top: 5px;
+}
+
+/* ── Import section ── */
+.import-section {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.15s, background 0.15s;
+  width: 100%;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: #4f46e5;
+  color: white;
+}
+.btn-primary:hover:not(:disabled) { background: #4338ca; }
+
+.btn-secondary {
+  background: #f5f5f5;
+  color: #444;
+  border: 1px solid #e5e5e5;
+}
+.btn-secondary:hover:not(:disabled) { background: #ebebeb; }
+
+/* ── Error / Warning ── */
+.alert {
+  margin: 12px 14px;
+  padding: 10px 12px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.alert-warning {
+  background: #fff8e1;
+  border: 1px solid #ffe082;
+  color: #7c5e00;
+}
+
+.alert-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.alert-success {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #15803d;
+}
+
+/* ── No config state ── */
+.no-config {
+  padding: 20px 14px;
+  text-align: center;
+  color: #888;
+}
+
+.no-config p { margin-bottom: 12px; line-height: 1.5; }
+
+/* ── Empty tasks ── */
+.empty-tasks {
+  font-size: 12px;
+  color: #bbb;
+  font-style: italic;
+}
+
+/* ── Enrichment badge ── */
+.enrich-badge {
+  font-size: 11px;
+  background: #ede9fe;
+  color: #6d28d9;
+  padding: 2px 7px;
+  border-radius: 99px;
+  margin-left: 6px;
+}
+
+/* ── Smart update panel ── */
+.update-section {
+  background: #fcfcff;
+}
+
+.update-status {
+  font-size: 11.5px;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.edit-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.edit-field {
+  display: grid;
+  gap: 4px;
+}
+
+.edit-field label {
+  font-size: 11px;
+  color: #666;
+}
+
+.edit-input {
+  width: 100%;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 7px 8px;
+  font-size: 12.5px;
+  color: #1a1a2e;
+  background: #fff;
+}
+
+.edit-input:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.12);
+}
+
+.update-actions {
+  margin-top: 10px;
+  display: grid;
+  gap: 7px;
+}
+
+.diff-container {
+  margin-top: 10px;
+  border: 1px solid #e8e8f5;
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.diff-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px;
+  padding: 8px 10px;
+  border-top: 1px solid #f0f0f8;
+}
+
+.diff-row:first-child {
+  border-top: none;
+}
+
+.diff-check {
+  margin-top: 2px;
+}
+
+.diff-label {
+  font-size: 11px;
+  color: #666;
+  margin-bottom: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.diff-values {
+  font-size: 12px;
+  color: #333;
+  line-height: 1.4;
+}
+
+.diff-arrow {
+  color: #8b5cf6;
+  padding: 0 4px;
+}
+
+.diff-empty {
+  padding: 10px;
+  font-size: 12px;
+  color: #888;
+}

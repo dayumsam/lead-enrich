@@ -1,0 +1,7 @@
+# Local secrets — never commit
+utils/apollo-config.local.js
+.DS_Store
+Thumbs.db
+
+# Dependencies
+node_modules/

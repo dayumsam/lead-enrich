@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="sidebar.css" />
+  <title>Twenty CRM</title>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-logo">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="24" height="24" rx="6" fill="#4f46e5"/>
+      <path d="M7 12h10M7 8h10M7 16h6" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    Twenty CRM
+  </div>
+  <button class="settings-btn" id="settingsBtn" title="Settings">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+    </svg>
+  </button>
+</div>
+
+<!-- Loading state -->
+<div class="state loading-state" id="stateLoading">
+  <div class="spinner"></div>
+  <span>Checking CRM...</span>
+</div>
+
+<!-- No config state -->
+<div class="state" id="stateNoConfig">
+  <div class="no-config">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 10px; display:block;">
+      <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+    </svg>
+    <p>Add your Twenty API key to get started.</p>
+    <button class="btn btn-primary" id="openSettingsBtn">Open Settings</button>
+  </div>
+</div>
+
+<!-- New lead state -->
+<div class="state" id="stateNew">
+  <div id="profileCardNew" class="profile-card">
+    <!-- filled by JS -->
+  </div>
+  <div class="status-badge">
+    <div class="badge-dot new"></div>
+    <span>Not in CRM</span>
+  </div>
+  <div id="alertContainer"></div>
+  <div class="import-section">
+    <button class="btn btn-primary" id="enrichImportBtn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      Enrich + Import
+      <span class="enrich-badge">Apollo</span>
+    </button>
+    <button class="btn btn-secondary" id="importOnlyBtn">
+      + Import without enrichment
+    </button>
+  </div>
+</div>
+
+<!-- Existing lead state -->
+<div class="state" id="stateExists">
+  <div id="profileCardExists" class="profile-card">
+    <!-- filled by JS -->
+  </div>
+  <div class="status-badge">
+    <div class="badge-dot exists"></div>
+    <span>In CRM</span>
+    <a id="crmLink" href="#" target="_blank" class="crm-link">
+      Open
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    </a>
+  </div>
+
+  <!-- Pipeline stage -->
+  <div class="section" id="stageSection" style="display:none">
+    <div class="section-label">Pipeline</div>
+    <div id="stageContent"></div>
+  </div>
+
+  <!-- Last note -->
+  <div class="section" id="noteSection" style="display:none">
+    <div class="section-label">Last Note</div>
+    <div id="noteContent"></div>
+  </div>
+
+  <!-- Tasks -->
+  <div class="section" id="tasksSection">
+    <div class="section-label">Open Tasks</div>
+    <div id="tasksContent">
+      <span class="empty-tasks">No open tasks</span>
+    </div>
+  </div>
+
+  <!-- Smart update -->
+  <div class="section update-section" id="updateSection">
+    <div class="section-label">Update CRM</div>
+    <div id="updateStatus" class="update-status">Preparing update draft...</div>
+
+    <div id="updateAlertContainer"></div>
+
+    <div class="edit-grid">
+      <div class="edit-field">
+        <label for="updateFirstName">First Name</label>
+        <input id="updateFirstName" class="edit-input" type="text" />
+      </div>
+      <div class="edit-field">
+        <label for="updateLastName">Last Name</label>
+        <input id="updateLastName" class="edit-input" type="text" />
+      </div>
+      <div class="edit-field">
+        <label for="updateTitle">Title</label>
+        <input id="updateTitle" class="edit-input" type="text" />
+      </div>
+      <div class="edit-field">
+        <label for="updateCompany">Company</label>
+        <input id="updateCompany" class="edit-input" type="text" />
+      </div>
+      <div class="edit-field">
+        <label for="updateLinkedInUrl">LinkedIn URL</label>
+        <input id="updateLinkedInUrl" class="edit-input" type="url" />
+      </div>
+      <div class="edit-field">
+        <label for="updateEmail">Email</label>
+        <input id="updateEmail" class="edit-input" type="email" />
+      </div>
+      <div class="edit-field">
+        <label for="updatePhone">Phone</label>
+        <input id="updatePhone" class="edit-input" type="text" />
+      </div>
+    </div>
+
+    <div class="update-actions">
+      <button class="btn btn-secondary" id="enrichDraftBtn">Enrich from Apollo</button>
+      <button class="btn btn-secondary" id="toggleDiffBtn">Show Diffs</button>
+      <button class="btn btn-primary" id="smartUpdateBtn">Smart Update</button>
+    </div>
+
+    <div id="diffContainer" class="diff-container" style="display:none"></div>
+  </div>
+</div>
+
+<!-- Error state -->
+<div class="state" id="stateError">
+  <div class="alert alert-error" style="margin-top: 14px" id="errorMsg"></div>
+</div>
+
+<script src="sidebar.js"></script>
+</body>
+</html>
